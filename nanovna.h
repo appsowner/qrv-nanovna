@@ -57,7 +57,7 @@
 // Add show y grid line values option
 #define __USE_GRID_VALUES__
 // Add remote desktop option
-#define __REMOTE_DESKTOP__
+//#define __REMOTE_DESKTOP__  // QRV: desactivado por espacio
 // Add RLE8 compression capture image format
 #define __CAPTURE_RLE8__
 // Allow flip display
@@ -105,11 +105,11 @@
 // If measure module enabled, add submodules
 #ifdef __VNA_MEASURE_MODULE__
 // Add LC match function
-#define __USE_LC_MATCHING__
+//#define __USE_LC_MATCHING__  // QRV: desactivado por espacio
 // Enable Series measure option
-#define __S21_MEASURE__
+//#define __S21_MEASURE__  // QRV: desactivado por espacio
 // Enable S11 cable measure option
-#define __S11_CABLE_MEASURE__
+//#define __S11_CABLE_MEASURE__  // QRV: desactivado por espacio
 // Enable S11 resonance search option
 #define __S11_RESONANCE_MEASURE__
 #endif

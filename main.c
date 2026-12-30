@@ -24,6 +24,7 @@
 #include "usbcfg.h"
 #include "si5351.h"
 #include "nanovna.h"
+#include "qrv/qrv.h"
 
 #include <chprintf.h>
 #include <string.h>
@@ -129,7 +130,8 @@ float measured[2][SWEEP_POINTS_MAX][2];
 
 // Version text, displayed in Config->Version menu, also send by info command
 const char *info_about[]={
-  "Board: " BOARD_NAME,
+  "Board: " BOARD_NAME " - Firmware " QRV_VERSION_STR,
+  QRV_AUTHOR_STR,
   "2019-2024 Copyright @DiSlord (based on @edy555 source)",
   "Licensed under GPL.",
   "  https://github.com/DiSlord/NanoVNA-D",
@@ -3381,6 +3383,7 @@ int main(void)
  * SPI bus and LCD Initialize
  */
   lcd_init();
+  qrv_splash();               // QRV: pantalla de inicio
 
 /*
  * tlv320aic Initialize (audio codec)
