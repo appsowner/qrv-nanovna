@@ -3812,3 +3812,20 @@ void ui_init() {
   lcd_setBrightness(config._brightness);
 #endif
 }
+
+//********************************************************************
+// QRV: entrada simple para el menú QRV (toque / ruedita)
+//********************************************************************
+int qg_input(int *x, int *y) {
+  uint16_t b = btn_check();
+  if (b & EVT_BUTTON_SINGLE_CLICK) return 2;
+  if (b & EVT_UP)   return 3;
+  if (b & EVT_DOWN) return 4;
+  if (touch_check() == EVT_TOUCH_PRESSED) {
+    touch_position(x, y);
+    touch_wait_release();
+    return 1;
+  }
+  chThdSleepMilliseconds(10);
+  return 0;
+}

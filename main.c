@@ -25,6 +25,7 @@
 #include "si5351.h"
 #include "nanovna.h"
 #include "qrv/qrv.h"
+#include "qrv/qrv_menu.h"
 
 #include <chprintf.h>
 #include <string.h>
@@ -237,6 +238,7 @@ static THD_FUNCTION(Thread1, arg)
  * UI (menu, touch, buttons) and plot initialize
  */
   ui_init();
+  qrv_menu_run();             // QRV: menú principal a pantalla completa (al salir entra al VNA)
   //Initialize graph plotting
   plot_init();
   while (1) {
